@@ -1,0 +1,4 @@
+Follower DC sweep: 31 points from 1.10 V to 1.40 V.
+Output tracks 1.099890 V to 1.399617 V.
+Maximum |Vout - Vin| = 0.383 mV.
+M1 current range = 21.048 to 21.504 uA; M5 = 42.103 to 43.018 uA.

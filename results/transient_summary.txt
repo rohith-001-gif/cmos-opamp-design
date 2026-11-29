@@ -1,0 +1,5 @@
+Closed-loop follower transient, VIN 1.1 V to 1.4 V.
+Initial output plateau=1.099890 V; high output plateau=1.399617 V; simulated peak=1.399621 V.
+Peak instantaneous VDD power=0.748 mW (quiescent OP power is in dc_summary.txt).
+Positive 20-80% slew=11.178 V/us (DeltaV=0.2997 V, DeltaT=0.0161 us).
+Negative 20-80% slew=17.348 V/us (DeltaV=0.2997 V, DeltaT=0.0104 us).

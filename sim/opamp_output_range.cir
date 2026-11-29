@@ -1,0 +1,26 @@
+* Two-stage CMOS op amp, CM analysis
+.include "../model/cmos_180_model.txt"
+.param VDD=1.8 VINCM=1.2 VBN=0.85 VBP=1.075
+.param W1=9.0u W3=4.5u W5=3.0u W6=9.0u W7=75.0u L=1.0u
+.param CC=2.0p CL=10.0p RZ=10000.0
+VDD_SRC vdd 0 {VDD}
+
+VINN inn 0 {VINCM}
+VBN_SRC bn 0 {VBN}
+VBP_SRC bp 0 {VBP}
+* M1/M2: NMOS differential pair; M5: NMOS tail device
+M1 n1 out tail 0 NMOS W={W1} L={L}
+M2 n2 inn tail 0 NMOS W={W1} L={L}
+M5 tail bn 0 0 NMOS W={W5} L={L}
+* M3/M4: PMOS current-mirror active load
+M3 n1 n1 vdd vdd PMOS W={W3} L={L}
+M4 n2 n1 vdd vdd PMOS W={W3} L={L}
+* M6: NMOS common-source second stage; M7: PMOS current-source load
+M6 out n2 0 0 NMOS W={W6} L={L}
+M7 out bp vdd vdd PMOS W={W7} L={L}
+* Miller capacitor and specified load
+CCOMP n2 ncomp {CC}
+RCOMP ncomp out {RZ}
+CLOAD out 0 {CL}
+.dc VINN 0.4 1.4 0.01
+.end

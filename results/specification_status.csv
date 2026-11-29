@@ -1,0 +1,10 @@
+specification,target,measured,status,verification
+Open-loop DC gain,>3000 V/V,3041.30 V/V at 1 Hz,Pass,LTspice open-loop AC response
+Gain bandwidth,5 MHz,5.00251 MHz unity-gain frequency,Pass within 0.06 percent,LTspice open-loop AC response
+Phase margin,60 deg,95.425 deg,Pass,Phase at unity-gain crossing
+Slew rate,>10 V/us,11.178 V/us rising; 17.348 V/us falling,Pass in nominal behavioral-boost transient model,20-80 percent closed-loop follower step; ideal B-source booster is not yet transistorized
+Output voltage range,0.4 to 1.4 V,0.4 V and 1.4 V crossed with VCM=1.25 V,Pass in nominal open-loop range sweep,CL=10 pF; VINP and VINN remained within 1.1-1.4 V; see output_swing_summary.txt
+Input common-mode range,1.1 to 1.4 V,1.1 to 1.4 V sweep; max follower tracking error 0.383 mV,Pass for this typical-model DC sweep,Closed-loop follower DC sweep
+Power dissipation,<=1 mW,0.554 mW quiescent; 0.748 mW peak during boosted transient,Pass,LTspice VDD current times 1.8 V
+Technology,180 nm CMOS,Provided BSIM3 Level 49 MOS models,Partial,Seven amplifier MOSFETs use supplied model; slew booster remains an ideal behavioral source pending transistor implementation
+Channel length,1 um all transistors,1.0 um all MOSFETs,Pass,Generated netlists

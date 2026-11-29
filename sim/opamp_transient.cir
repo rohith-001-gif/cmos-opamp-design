@@ -1,0 +1,31 @@
+* Two-stage CMOS op amp, TRAN analysis
+.include "../model/cmos_180_model.txt"
+.param VDD=1.8 VINCM=1.2 VBN=0.85 VBP=1.075
+.param IBST=75.0u VBS=0.05
+.param W1=6.0u W3=3.0u W5=2.0u W6=11.1u W7=92.5u L=1.0u
+.param CC=7.6p CL=10.0p RZ=2700.0
+VDD_SRC vdd 0 {VDD}
+
+VINN inn 0 PULSE(1.1 1.4 5u 1n 1n 20u 50u)
+VBN_SRC bn 0 {VBN}
+VBP_SRC bp 0 {VBP}
+* M1/M2: NMOS differential pair; M5: NMOS tail device
+M1 n1 out tail 0 NMOS W={W1} L={L}
+M2 n2 inn tail 0 NMOS W={W1} L={L}
+M5 tail bn 0 0 NMOS W={W5} L={L}
+* M3/M4: PMOS current-mirror active load
+M3 n1 n1 vdd vdd PMOS W={W3} L={L}
+M4 n2 n1 vdd vdd PMOS W={W3} L={L}
+* M6: NMOS common-source second stage; M7: PMOS current-source load
+M6 out n2 0 0 NMOS W={W6} L={L}
+M7 out bp vdd vdd PMOS W={W7} L={L}
+
+* Ideal transient-only slew boost feasibility probe (replace with MOS circuitry for implementation)
+BBOOSTP vdd n2 I={IBST*0.5*(1+tanh((V(out)-V(inn)-VBS)/0.005))}
+BBOOSTN n2 0 I={IBST*0.5*(1+tanh((V(inn)-V(out)-VBS)/0.005))}
+* Miller capacitor and specified load
+CCOMP n2 ncomp {CC}
+RCOMP ncomp out {RZ}
+CLOAD out 0 {CL}
+.tran 0 60u 0 20n
+.end

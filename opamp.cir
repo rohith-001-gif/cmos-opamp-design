@@ -1,0 +1,33 @@
+* 180nm CMOS Two-Stage Operational Amplifier
+.include "cmos_180_model.txt"
+
+.param VDD=1.8
+.param CL=10p
+.param CC=2p
+
+VDD vdd 0 {VDD}
+VINP inp 0 DC 1.2 AC 0.5
+VINN inn 0 DC 1.2 AC 0.5 180
+VBN bn 0 0.75
+VBP bp 0 0.9
+
+* First stage: NMOS differential pair
+M1 n1 inp tail 0 NMOS W=1u L=1u
+M2 n2 inn tail 0 NMOS W=1u L=1u
+M5 tail bn 0 0 NMOS W=2u L=1u
+
+* PMOS current-mirror active load
+M3 n1 n1 vdd vdd PMOS W=2u L=1u
+M4 n2 n1 vdd vdd PMOS W=2u L=1u
+
+* Second stage: common-source amplifier
+M6 out n2 0 0 NMOS W=10u L=1u
+M7 out bp vdd vdd PMOS W=10u L=1u
+
+* Miller compensation and output load
+CCOMP n2 out {CC}
+CLOAD out 0 {CL}
+
+.op
+.save all
+.end

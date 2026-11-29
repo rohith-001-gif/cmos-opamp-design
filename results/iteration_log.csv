@@ -1,0 +1,9 @@
+iteration,W1_um,W3_um,W5_um,W6_um,W7_um,VBN_V,VBP_V,Cc_pF,Rz_ohm,Vout_Q_V,Id_tail_uA,Gain_V_per_V,UGF_MHz,PM_deg,reason/result
+A,1.0,1.0,1.0,7.3,50.0,0.82,1.10,2.0,0,0.799,18.6,2119.90,4.377,59.613,Stable DC; gain and bandwidth low
+B,2.0,1.0,1.0,7.3,50.0,0.82,1.10,2.0,0,0.918,18.8,2663.25,5.920,50.324,Input-pair width improved gain and UGF but reduced phase margin
+C,2.0,1.0,1.0,9.0,50.0,0.82,1.07,2.0,0,0.698,18.8,2604.49,6.147,55.164,Prior iteration; improved phase margin and kept output within range but missed multiple targets
+D,2.0,2.0,1.0,4.3,50.0,0.82,1.07,2.0,0,0.750,18.8,2346.72,5.722,44.401,Prior iteration; raised first-stage node and tuned output but missed gain phase and slew targets
+E,9.0,4.5,3.0,9.0,75.0,0.85,1.075,2.0,10000,0.805,63.61,3004.03,39.002,78.204,Best tested: gain phase margin slew power and tested transient output pass; gain bandwidth is far above 5 MHz and 0.4 V lower output endpoint is unverified
+F,6.0,3.0,2.0,11.1,92.5,0.85,1.075,7.2,2700,0.851,42.54,3041.30,5.254,94.484,Near-target bandwidth but failed slew (3.587/3.435 V per us); increasing Cc reduced measured slew
+G,6.0,3.0,2.5,11.1,92.5,0.85,1.12,7.2,2700,0.745,52.98,2658.12,5.713,90.921,PMOS load rebias recovered DC output but gain fell below target and transient slew was only 3.918/3.780 V per us; power 0.453 mW
+H,6.0,3.0,2.0,11.1,92.5,0.85,1.075,7.60,2700,0.851,42.54,3041.30,5.0025,95.425,All numeric targets passed in nominal LTspice checks using a 75 uA ideal behavioral transient-only slew booster; transistor-level booster realization remains pending

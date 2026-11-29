@@ -1,0 +1,26 @@
+* Open-loop output-range check with both inputs' common mode in 1.10-1.40 V.
+* A differential source is swept about 1.25 V common mode; this checks whether
+* the loaded output can reach the requested endpoints. It is not a closed-loop
+* linearity test.
+.include "../model/cmos_180_model.txt"
+.param VDD=1.8 VBN=0.85 VBP=1.075 VCM=1.25
+.param W1=6u W3=3u W5=2u W6=11.1u W7=92.5u L=1u
+.param CC=7.60p CL=10p RZ=2700
+VDD_SRC vdd 0 {VDD}
+VDIFF diff 0 0
+BIP inp 0 V={VCM+V(diff)/2}
+BIN inn 0 V={VCM-V(diff)/2}
+VBN_SRC bn 0 {VBN}
+VBP_SRC bp 0 {VBP}
+M1 n1 inp tail 0 NMOS W={W1} L={L}
+M2 n2 inn tail 0 NMOS W={W1} L={L}
+M5 tail bn 0 0 NMOS W={W5} L={L}
+M3 n1 n1 vdd vdd PMOS W={W3} L={L}
+M4 n2 n1 vdd vdd PMOS W={W3} L={L}
+M6 out n2 0 0 NMOS W={W6} L={L}
+M7 out bp vdd vdd PMOS W={W7} L={L}
+CCOMP n2 ncomp {CC}
+RCOMP ncomp out {RZ}
+CLOAD out 0 {CL}
+.dc VDIFF -0.30 0.30 0.001
+.end

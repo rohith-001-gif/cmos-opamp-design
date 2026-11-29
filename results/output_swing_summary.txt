@@ -1,0 +1,5 @@
+Open-loop differential sweep, VCM=1.25 V, CL=10 pF.
+Both input pins stayed between 1.100 V and 1.400 V.
+Output range in sweep: 0.081259 to 1.797691 V.
+Vout=0.4 V crossing: VDIFF=0.000756 V, VINP=1.250378 V, VINN=1.249622 V.
+Vout=1.4 V crossing: VDIFF=-0.000680 V, VINP=1.249660 V, VINN=1.250340 V.

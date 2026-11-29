@@ -1,0 +1,6 @@
+LTspice OP converged.
+Vout=0.850841 V
+V(n1)=0.874813 V; V(n2)=0.874813 V; V(tail)=0.489767 V
+Id(M1)=21.271 uA; Id(M2)=21.271 uA; Id(M5)=42.542 uA
+Id(M6)=265.172 uA; |Id(M7)|=265.172 uA
+Supply current=307.713 uA; supply power=0.554 mW

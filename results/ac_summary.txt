@@ -1,0 +1,5 @@
+LTspice AC points: 901
+Open-loop gain at 1 Hz: 3041.3 V/V (69.661 dB)
+Unity-gain frequency: 5.00251e+06 Hz
+Phase at unity gain: -84.575 deg
+Phase margin: 95.425 deg
